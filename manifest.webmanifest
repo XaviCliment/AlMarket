@@ -1,0 +1,2 @@
+{"name":"AlMarket","short_name":"AlMarket","description":"La llista de la compra","lang":"ca-valencia","id":"./","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#0f5c46","theme_color":"#0f5c46",
+"icons":[{"src":"icones/icona-192.png","sizes":"192x192","type":"image/png"},{"src":"icones/icona-512.png","sizes":"512x512","type":"image/png"},{"src":"icones/icona-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}

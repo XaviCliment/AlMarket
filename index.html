@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ca-valencia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AlMarket</title>
+<meta name="description" content="La llista de la compra">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f5c46">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AlMarket">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icones/icona-180.png">
+<link rel="icon" href="icones/icona-192.png">
+<link rel="stylesheet" href="estil.css">
+</head>
+<body>
+<header id="cap">
+  <div class="barra"><h1 id="titol"></h1><button id="menu" class="rodo" aria-label="Opcions">⋯</button></div>
+  <p id="sub"></p>
+  <div class="cerca"><input id="q" type="search" autocomplete="off" autocorrect="off" enterkeyhint="search">
+    <button id="mic" class="rodo" aria-label="Afig amb la veu"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <button id="adj" class="rodo" aria-label="Afig des d’un PDF, una foto o un text"><svg viewBox="0 0 24 24"><path d="M14 3H6v18h12V7zM14 3v4h4M12 11v6M9 14h6"/></svg></button></div>
+</header>
+<div class="tendal" aria-hidden="true"></div>
+<main id="cos"></main>
+<div id="peu"></div>
+<nav id="nav">
+  <button data-vista="casa"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Preparar</button>
+  <button data-vista="super"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.5 11h10L20 7H6M9 20h.01M16 20h.01"/></svg>Comprar<b id="compta" hidden></b></button>
+  <button data-vista="prod"><svg viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 10l2-6h14l2 6zM9 20v-5h6v5"/></svg>Productes</button>
+</nav>
+<div id="toast" role="status" hidden></div>
+<dialog id="full"></dialog>
+<script src="cataleg.js"></script>
+<script src="llista.js"></script>
+<script src="aliments.js"></script>
+<script src="detector.js"></script>
+<script src="app.js"></script>
+<script src="importa.js"></script>
+</body>
+</html>
