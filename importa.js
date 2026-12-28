@@ -124,7 +124,20 @@ function fullAdjunta() {
 }
 
 const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+// A l'iPhone, SpeechRecognition arranca però no rep veu en les apps instal·lades: es dicta amb el teclat.
+const esIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function fullDicta() {
+  const f = obri(`<h3>Digues què falta</h3>
+    <p id="vEst" role="status">Toca el micròfon del teclat i parla. Quan acabes, toca Fet.</p>
+    <textarea id="vText" rows="3" aria-label="El que has dit" placeholder="Dos litres de llet, plàtans i ous"></textarea>
+    <button class="gran" id="vOk">Fet</button>
+    <details><summary>No veig el micròfon al teclat</summary>A l’iPhone, obri Configuració → General → Teclat i activa el dictat. L’idioma és el del teclat que tingues posat.</details>`);
+  f.classList.add('dalt');
+  $('vOk').onclick = () => { const t = $('vText').value.trim(); if (!t) { $('vEst').textContent = 'Encara no hi ha res escrit. Toca el micròfon del teclat i parla.'; return $('vText').focus(); } revisa(t, 'veu'); };
+  $('vText').focus(); // dins del mateix toc, perquè iOS òbriga el teclat
+}
 function fullVeu() {
+  if (esIOS()) return fullDicta();
   const f = obri(`<h3>Digues què falta</h3>
     <p id="vEst" role="status"></p>
     <label>El que has dit<textarea id="vText" rows="4" placeholder="Dos litres de llet, plàtans i ous"></textarea></label>

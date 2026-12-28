@@ -24,5 +24,5 @@ Ix del sitemap públic. El `robots.txt` de Mercadona prohibix rastrejar `/api`, 
 ## Límits de l'iPhone
 
 - Una app web no pot eixir al menú «Compartir» d'iOS: el PDF o la captura s'adjunten des d'AlMarket.
-- El reconeixement de veu pot fallar en apps instal·lades; aleshores es dicta amb el micròfon del teclat.
+- El reconeixement de veu no rep àudio a l'iPhone: allí el botó obri el teclat i es dicta amb el seu micròfon.
 - Els PDF i les imatges es lligen dins del mòbil. La veu la processa el servei de dictat del sistema.

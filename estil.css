@@ -87,3 +87,5 @@ dialog li small{display:block;color:var(--suau);font-size:13.5px}
 details{margin:4px 2px 8px;color:var(--suau);font-size:15px}summary{min-height:40px;display:flex;align-items:center}
 pre{white-space:pre-wrap;font:14px/1.4 system-ui;overflow-wrap:anywhere}
 .gran:disabled{opacity:.5}
+/* Dalt, perquè el teclat no tape el botó. */
+dialog.dalt{margin:0 auto auto;border-radius:0 0 24px 24px;padding-top:calc(18px + env(safe-area-inset-top))}

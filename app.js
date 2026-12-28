@@ -148,7 +148,7 @@ $('nav').onclick = e => { const b = e.target.closest('button'); if (b) ves(b.dat
 $('q').oninput = pinta;
 $('q').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
 
-function obri(html) { const f = $('full'); f.fi?.(); f.fi = f.onchange = null; f.innerHTML = html; if (!f.open) f.showModal(); f.scrollTop = 0; return f; }
+function obri(html) { const f = $('full'); f.fi?.(); f.fi = f.onchange = null; f.classList.remove('dalt'); f.innerHTML = html; if (!f.open) f.showModal(); f.scrollTop = 0; return f; }
 $('full').onclose = () => { const f = $('full'); if (!f.open) { f.fi?.(); f.fi = null; } };
 $('full').onclick = e => { if (e.target === $('full')) $('full').close(); };
 function fullEdita(i) {

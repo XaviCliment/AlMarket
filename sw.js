@@ -1,5 +1,5 @@
 // Puja la versió cada vegada que canvies algun fitxer: així el mòbil s'actualitza.
-const V = 'almarket-2';
+const V = 'almarket-3';
 const FITXERS = ['./', 'index.html', 'estil.css', 'app.js', 'aliments.js', 'detector.js', 'importa.js', 'llista.js', 'cataleg.js', 'manifest.webmanifest', 'icones/icona-180.png', 'icones/icona-192.png', 'icones/icona-512.png'];
 // Els lectors de PDF i d'imatges (9 MB) es guarden la primera vegada que s'usen. Canvia LIB si els actualitzes.
 const LIB = 'almarket-lib-1';
