@@ -18,7 +18,7 @@ function perDefecte() {
 }
 function carrega() {
   try { const e = JSON.parse(localStorage.getItem(CLAU)); if (Array.isArray(e?.items)) return e.v === 3 ? e : e.v === 2 ? unBlanquet(e) : actualitza(e); } catch {}
-  return { v: 3, items: perDefecte(), noms: { ...NOM_SECCIO }, grup: 'nota' };
+  return { v: 3, items: perDefecte(), noms: { ...NOM_SECCIO } };
 }
 /* La versió 2 posava 2 blanquets per defecte; ara és 1. */
 function unBlanquet(e) {
@@ -68,21 +68,21 @@ function cercaProductes(text) {
 
 const troba = (nom, c) => busca(E.items, nom, c);
 const endevina = nom => detecta(nom, 'veu', E.items)[0]?.cat || cercaProductes(nom)[0]?.cat || 'rebost';
-const perCat = () => E.grup === 'cat' && !edita;
+// La llista s'agrupa sempre per les seccions de l'usuari. Les categories de Mercadona només ixen a Productes.
 function grups(items, buides) {
-  const m = new Map((perCat() ? CATALEG.map(c => c.id) : SECCIONS).map(k => [k, []]));
-  for (const i of items) m.get(perCat() ? i.cat : i.sec)?.push(i);
-  return [...m].filter(g => g[1].length || (buides && !perCat())).map(([k, v]) => [perCat() ? NOMCAT[k] : nomSec(k), v.sort(perNom), k]);
+  const m = new Map(SECCIONS.map(k => [k, []]));
+  for (const i of items) (m.get(i.sec) || m.get('conserves')).push(i);
+  return [...m].filter(g => g[1].length || buides).map(([k, v]) => [nomSec(k), v.sort(perNom), k]);
 }
 const pas = i => `<div class="pas"><button data-a="menys" data-id="${i.id}" aria-label="Lleva’n un">−</button><b>${i.q}</b><button data-a="mes" data-id="${i.id}" aria-label="Afig-ne un">+</button></div>`;
 const sota = i => { const t = [i.nota, i.fix ? '' : 'només esta compra'].filter(Boolean).join(' · '); return t ? `<small>${esc(t)}</small>` : ''; };
 const filaCasa = i => `<li class="${i.cal ? 'si' : ''}"><button class="nom" data-a="${edita ? 'edita' : 'cal'}" data-id="${i.id}" ${edita ? '' : `aria-pressed="${i.cal}"`}>${esc(i.nom)}${sota(i)}</button>${edita ? `<button class="pill" data-a="mou" data-id="${i.id}" aria-label="Mou ${esc(i.nom)} a una altra secció">Mou</button>` : i.cal ? pas(i) : `<button class="mes" data-a="cal" data-id="${i.id}" tabindex="-1" aria-hidden="true"><i>+</i></button>`}</li>`;
-const filaSuper = i => `<li class="${i.fet ? 'fet' : ''}"><button class="tic" data-a="fet" data-id="${i.id}" aria-pressed="${i.fet}"><i>✓</i><span>${esc(i.nom)}${i.nota ? `<small>${esc(i.nota)}</small>` : ''}</span></button>${i.q > 1 ? `<span class="q">× ${i.q}</span>` : ''}${i.fet ? '' : `<button class="mes nota${i.nota ? ' te' : ''}" data-a="comenta" data-id="${i.id}" aria-label="${i.nota ? 'Canvia el' : 'Escriu un'} comentari: ${esc(i.nom)}"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4zM8 9h8M8 12h5"/></svg></button>`}</li>`;
+const filaSuper = i => `<li class="${i.fet ? 'fet' : ''}"><button class="tic" data-a="fet" data-id="${i.id}" aria-pressed="${i.fet}"><i>✓</i><span>${esc(i.nom)}${i.nota ? `<small>${esc(i.nota)}</small>` : ''}</span></button>${i.q > 1 ? `<span class="q">× ${i.q}</span>` : ''}${i.fet ? '' : `<button class="mes nota${i.nota ? ' te' : ''}" data-a="comenta" data-id="${i.id}" aria-label="${i.nota ? 'Canvia el' : 'Escriu un'} comentari: ${esc(i.nom)}"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4zM8 9h8M8 12h5"/></svg></button>`}<button class="mes nota" data-a="elimina" data-id="${i.id}" aria-label="Elimina ${esc(i.nom)} de la compra"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button></li>`;
 function filaProd(p) {
   const i = troba(p.nom), n = `data-nom="${esc(p.nom)}" data-cat="${p.cat}"`;
   return `<li class="${i?.cal ? 'si' : ''}"><button class="nom" data-a="afig" ${n}>${esc(p.nom)}${p.f ? `<small>${esc(p.f)}</small>` : ''}</button>${i?.cal ? pas(i) : `<button class="mes" data-a="afig" ${n} aria-label="Afig ${esc(p.nom)}"><i>+</i></button>`}</li>`;
 }
-const seccio = ([n, v, k]) => `<section><h2 class="sec"><span>${esc(n)}<small>${v.filter(i => i.cal).length} de ${v.length}</small></span>${perCat() ? '' : `${edita ? `<button class="pill" data-a="nomena" data-sec="${k}" aria-label="Canvia el nom de ${esc(n)}">Nom</button>` : ''}<button class="pill" data-a="afigSec" data-sec="${k}" aria-label="Afig un aliment a ${esc(n)}">Afig</button>`}</h2>${v.length ? `<ul>${v.map(filaCasa).join('')}</ul>` : '<p class="buida">Encara no hi ha res en esta secció.</p>'}</section>`;
+const seccio = ([n, v, k]) => `<section><h2 class="sec"><span>${esc(n)}<small>${v.filter(i => i.cal).length} de ${v.length}</small></span>${edita ? `<button class="pill" data-a="nomena" data-sec="${k}" aria-label="Canvia el nom de ${esc(n)}">Nom</button>` : ''}<button class="pill" data-a="afigSec" data-sec="${k}" aria-label="Afig un aliment a ${esc(n)}">Afig</button></h2>${v.length ? `<ul>${v.map(filaCasa).join('')}</ul>` : '<p class="buida">Encara no hi ha res en esta secció.</p>'}</section>`;
 const llista = (t, n, files) => `<section><h2>${esc(t)}<small>${n}</small></h2><ul>${files.join('')}</ul></section>`;
 
 function pinta() {
@@ -154,6 +154,7 @@ const A = {
   edita(i) { fullEdita(i); },
   mou(i) { fullMou(i); },
   comenta(i) { fullComenta(i); },
+  elimina(i) { const abans = JSON.stringify(E); lleva(i); toast(`${i.nom}: fora de la compra`, abans); },
   nomena(_, d) { fullNom(d.sec); },
   afigSec(_, d) { fullAfig(d.sec); },
   afig(_, d) { const i = troba(d.nom); i?.cal ? lleva(i) : afig(d.nom, d.cat, false); },
@@ -190,13 +191,12 @@ function fullEdita(i) {
     <label>Nom<input id="eNom" value="${esc(i.nom)}"></label>
     <label>Quantitat habitual<input id="eQ" type="number" inputmode="numeric" min="1" value="${i.dq}"></label>
     <label>Secció<select id="eSec">${op(SECCIONS.map(s => [s, nomSec(s)]), i.sec)}</select></label>
-    <label>Categoria de Mercadona<select id="eCat">${op(CATALEG.map(c => [c.id, c.nom]), i.cat)}</select></label>
     <label class="fila"><input id="eFix" type="checkbox" ${i.fix ? 'checked' : ''}>Guarda’l a la llista per defecte</label>
     <button class="gran" id="eOk">Guarda</button><button class="gran perill" id="eDel">Esborra de la llista</button>`);
   $('eOk').onclick = () => {
     const q = Math.max(1, parseInt($('eQ').value) || 1);
     if (q !== i.dq) i.q = q;
-    Object.assign(i, { nom: $('eNom').value.trim() || i.nom, dq: q, sec: $('eSec').value, cat: $('eCat').value, fix: $('eFix').checked });
+    Object.assign(i, { nom: $('eNom').value.trim() || i.nom, dq: q, sec: $('eSec').value, fix: $('eFix').checked });
     if (!i.fix && !i.cal) i.cal = true;
     f.close(); desa(); pinta();
   };
@@ -255,13 +255,10 @@ const obriEdita = () => { ves('casa'); edita = true; pinta(); };
 $('edita').onclick = obriEdita;
 $('menu').onclick = () => {
   const f = obri(`<h3>Opcions</h3>
-    <label>Agrupa la llista per<select id="mGrup"><option value="nota">Les meues seccions</option><option value="cat">Les categories de Mercadona</option></select></label>
     <button class="gran" id="mEdita">Edita la llista i les seccions</button>
     <button class="gran clar" id="mEnvia">Envia la compra a algú</button>
     <button class="gran clar" id="mBuida">Desmarca-ho tot</button>
     <button class="gran clar" id="mRest">Torna a la llista original</button>`);
-  $('mGrup').value = E.grup;
-  $('mGrup').onchange = e => { E.grup = e.target.value; desa(); pinta(); };
   $('mEdita').onclick = () => { f.close(); obriEdita(); };
   $('mBuida').onclick = () => { const a = JSON.stringify(E); E.items.filter(i => i.cal).forEach(lleva); f.close(); desa(); pinta(); toast('Tot desmarcat', a); };
   $('mRest').onclick = () => { const a = JSON.stringify(E); E.items = perDefecte(); E.noms = { ...NOM_SECCIO }; f.close(); desa(); pinta(); toast('Llista original recuperada', a); };
