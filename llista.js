@@ -49,7 +49,7 @@ Formatge curat||formatge|queso curado
 Fuet||xarcu|fuet
 Pernil ibèric||xarcu|jamon iberico
 Parmesano||formatge|grana padano
-Blanquet|2|xarcu|botifarron
+Blanquet||xarcu|botifarron
 Llonganissa pasqua||xarcu|longaniza pascua
 Massa hojaldre amb mantequilla||plats|masa hojaldre
 Massa pizza||plats|masa pizza
@@ -76,24 +76,6 @@ All||salses|ajo
 Pebre||salses|pimienta
 Romer||salses|romero
 Julivert||salses|perejil`,
-pa: `
-Integral||forn|pan integral
-Espelta||forn|pan espelta
-Pa sandvitx||forn|pan molde
-Pa oli||forn|pan aceite
-Rústic||forn|rustico
-Rosquilletes||forn|rosquilletas
-Tomate||forn|pan tomate
-Piadines||plats|piadina
-Tortes arròs||aperitiu|tortitas arroz
-Tortes jamón||aperitiu|tortitas jamon
-Tortes campesinas||aperitiu|tortitas campestre
-Galetes avena||dolc|galletas avena
-Galletes príncipe||dolc|galletas rellenas chocolate
-Xocolate pastilla||dolc|chocolate negro
-Xocolate pols||esmorzar|cacao polvo
-Cola-cao||esmorzar|colacao
-Manteca de cacahuet||esmorzar|crema cacahuete`,
 picaeta: `
 Galletes salaes||dolc|galletas saladas
 Tortes de dacsa||aperitiu|tortitas maiz
@@ -140,6 +122,24 @@ Noodles||rebost|noodles
 Oli spray||salses|aceite oliva virgen
 Pimentó piquillo||conserves|piquillo
 Tomaca tamizada||conserves|tomate tamizado`,
+pa: `
+Integral||forn|pan integral
+Espelta||forn|pan espelta
+Pa sandvitx||forn|pan molde
+Pa oli||forn|pan aceite
+Rústic||forn|rustico
+Rosquilletes||forn|rosquilletas
+Tomate||forn|pan tomate
+Piadines||plats|piadina
+Tortes arròs||aperitiu|tortitas arroz
+Tortes jamón||aperitiu|tortitas jamon
+Tortes campesinas||aperitiu|tortitas campestre
+Galetes avena||dolc|galletas avena
+Galletes príncipe||dolc|galletas rellenas chocolate
+Xocolate pastilla||dolc|chocolate negro
+Xocolate pols||esmorzar|cacao polvo
+Cola-cao||esmorzar|colacao
+Manteca de cacahuet||esmorzar|crema cacahuete`,
 neteja: `
 Film||neteja|film
 Amoniac||neteja|amoniaco
@@ -171,7 +171,7 @@ Xampú||bellesa|champu
 Motxo||neteja|fregona`
 };
 // Nom inicial de cada secció. Es pot canviar des de l'app; l'identificador no canvia mai.
-window.NOM_SECCIO = { fruita: 'Fruita i verdura', congelat: 'Congelat', frescos: 'Fiambre i frescos', carn: 'Carn', pa: 'Pa i brioxeria', picaeta: 'Picaeta', conserves: 'Conserves, nevera i llet', pasta: 'Pasta i tovallons', neteja: 'Neteja i cuidat personal' };
+window.NOM_SECCIO = { fruita: 'Fruita i verdura', congelat: 'Congelat', frescos: 'Fiambre i frescos', carn: 'Carn', picaeta: 'Picaeta', conserves: 'Conserves, nevera i llet', pasta: 'Pasta i tovallons', pa: 'Pa i brioxeria', neteja: 'Neteja i cuidat personal' };
 // Secció on cau un producte afegit des del catàleg o amb la veu.
 window.SECCIO_DE = { fruita: 'fruita', carn: 'carn', peix: 'frescos', xarcu: 'frescos', formatge: 'frescos', ous: 'conserves', iogurt: 'conserves', forn: 'pa', esmorzar: 'conserves', dolc: 'pa', rebost: 'pasta', conserves: 'conserves', salses: 'conserves', aperitiu: 'picaeta', plats: 'frescos', congelat: 'congelat', beguda: 'picaeta', alcohol: 'picaeta', neteja: 'neteja', higiene: 'neteja', bellesa: 'neteja', nado: 'neteja', mascota: 'neteja' };
 // La llista per defecte anterior (nom|quantitat), per a passar les dades dels mòbils que encara la tenen.

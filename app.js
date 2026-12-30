@@ -17,8 +17,14 @@ function perDefecte() {
   }));
 }
 function carrega() {
-  try { const e = JSON.parse(localStorage.getItem(CLAU)); if (Array.isArray(e?.items)) return e.v === 2 ? e : actualitza(e); } catch {}
-  return { v: 2, items: perDefecte(), noms: { ...NOM_SECCIO }, grup: 'nota' };
+  try { const e = JSON.parse(localStorage.getItem(CLAU)); if (Array.isArray(e?.items)) return e.v === 3 ? e : e.v === 2 ? unBlanquet(e) : actualitza(e); } catch {}
+  return { v: 3, items: perDefecte(), noms: { ...NOM_SECCIO }, grup: 'nota' };
+}
+/* La versió 2 posava 2 blanquets per defecte; ara és 1. */
+function unBlanquet(e) {
+  const b = e.items.find(i => i.nom === 'Blanquet' && i.dq === 2);
+  if (b) { if (b.q === 2) b.q = 1; b.dq = 1; }
+  return { ...e, v: 3 };
 }
 /* Dades de la primera versió: posa la llista nova i conserva la compra a mitges, el que s'havia afegit i les quantitats canviades. */
 function actualitza(e) {
@@ -31,7 +37,7 @@ function actualitza(e) {
       if (i.cal) { n.cal = true; n.fet = i.fet; n.q = i.q; if (i.nota) n.nota = i.nota; }
     } else if (i.cal || !vella.has(i.nom)) nous.push({ ...i, id: ++id, sec: SECCIO_DE[i.cat] || 'conserves', fix: i.fix && !vella.has(i.nom) });
   }
-  return { ...e, v: 2, items: nous, noms: { ...NOM_SECCIO } };
+  return { ...e, v: 3, items: nous, noms: { ...NOM_SECCIO } };
 }
 function busca(items, nom, c) {
   const r = items.filter(i => pla(i.nom) === pla(nom));
