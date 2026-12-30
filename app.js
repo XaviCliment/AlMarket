@@ -1,6 +1,7 @@
 'use strict';
 const CLAU = 'almarket.v1';
 const EMOJI = { fruita:'🥬', carn:'🥩', peix:'🐟', xarcu:'🥓', formatge:'🧀', ous:'🥚', iogurt:'🍮', forn:'🥖', esmorzar:'☕', dolc:'🍪', rebost:'🍚', conserves:'🥫', salses:'🫒', aperitiu:'🥜', plats:'🍕', congelat:'🧊', beguda:'💧', alcohol:'🍺', neteja:'🧽', higiene:'🧴', bellesa:'💄', nado:'🍼', mascota:'🐾' };
+const EMOJI_SEC = { fruita:'🥬', congelat:'🧊', frescos:'🧀', carn:'🥩', picaeta:'🥜', conserves:'🥫', pasta:'🍝', pa:'🥖', neteja:'🧽' };
 const SECCIONS = Object.keys(NOTA); // identificadors; els noms, que es poden canviar, són a E.noms
 const nomSec = s => E.noms[s];
 const perNom = (a, b) => a.nom.localeCompare(b.nom, 'ca', { numeric: true });
@@ -43,7 +44,7 @@ function busca(items, nom, c) {
   const r = items.filter(i => pla(i.nom) === pla(nom));
   return r.find(i => i.cat === c) || r[0];
 }
-let E = carrega(), vista = E.items.some(i => i.cal) ? 'super' : 'casa', cat = null, edita = false, tToast;
+let E = carrega(), vista = E.items.some(i => i.cal) ? 'super' : 'casa', cat = null, sec = null, edita = false, tToast; // sec: la targeta oberta a Preparar
 function desa() {
   try { localStorage.setItem(CLAU, JSON.stringify(E)); } catch { toast('No s’ha pogut guardar: el mòbil no té espai'); }
 }
@@ -83,6 +84,7 @@ function filaProd(p) {
   return `<li class="${i?.cal ? 'si' : ''}"><button class="nom" data-a="afig" ${n}>${esc(p.nom)}${p.f ? `<small>${esc(p.f)}</small>` : ''}</button>${i?.cal ? pas(i) : `<button class="mes" data-a="afig" ${n} aria-label="Afig ${esc(p.nom)}"><i>+</i></button>`}</li>`;
 }
 const seccio = ([n, v, k]) => `<section><h2 class="sec"><span>${esc(n)}<small>${v.filter(i => i.cal).length} de ${v.length}</small></span>${edita ? `<button class="pill" data-a="nomena" data-sec="${k}" aria-label="Canvia el nom de ${esc(n)}">Nom</button>` : ''}<button class="pill" data-a="afigSec" data-sec="${k}" aria-label="Afig un aliment a ${esc(n)}">Afig</button></h2>${v.length ? `<ul>${v.map(filaCasa).join('')}</ul>` : '<p class="buida">Encara no hi ha res en esta secció.</p>'}</section>`;
+const targeta = ([n, v, k]) => { const c = v.filter(i => i.cal).length; return `<button data-a="obriSec" data-sec="${k}" class="${c ? 'si' : ''}"><span aria-hidden="true">${EMOJI_SEC[k]}</span>${esc(n)}<small>${c ? `${c} per a comprar` : `${v.length} ${v.length === 1 ? 'aliment' : 'aliments'}`}</small></button>`; };
 const llista = (t, n, files) => `<section><h2>${esc(t)}<small>${n}</small></h2><ul>${files.join('')}</ul></section>`;
 
 function pinta() {
@@ -96,10 +98,13 @@ function pinta() {
   let h = '';
   if (vista === 'casa') {
     $('titol').textContent = edita ? 'Edita la llista' : 'Què falta?';
-    $('sub').textContent = edita ? 'Canvia noms, mou aliments o toca’n un per a editar-lo' : cal.length ? `${cal.length} ${cal.length === 1 ? 'producte' : 'productes'} per a comprar` : 'Toca el que s’ha acabat a casa';
+    $('sub').textContent = edita ? 'Canvia noms, mou aliments o toca’n un per a editar-lo' : cal.length ? `${cal.length} ${cal.length === 1 ? 'producte' : 'productes'} per a comprar` : sec ? 'Toca el que s’ha acabat a casa' : 'Tria una secció';
     const vis = E.items.filter(i => !t || pla(i.nom).includes(t));
-    if (!t && !edita) h += avisInstal();
-    h += grups(vis, !t).map(seccio).join('');
+    if (!t && !edita && !sec) h += avisInstal();
+    if (!t && sec) h += '<button class="torna" data-a="tancaSec">‹ Totes les seccions</button>';
+    const g = grups(vis, !t);
+    if (t || edita || sec) h += g.filter(x => t || !sec || x[2] === sec).map(seccio).join('');
+    else h += `<div class="cats">${g.map(targeta).join('')}</div>`;
     if (t && !edita) {
       const r = cercaProductes(q).filter(p => !vis.some(i => i.nom === p.nom)).slice(0, 25);
       if (!troba(q)) h += `<button class="gran clar" data-a="nou">Afig «${esc(q)}» a la llista</button>`;
@@ -160,6 +165,8 @@ const A = {
   afig(_, d) { const i = troba(d.nom); i?.cal ? lleva(i) : afig(d.nom, d.cat, false); },
   nou() { const i = afig($('q').value.trim(), null, true); $('q').value = ''; pinta(); fullEdita(i); },
   cat(_, d) { cat = d.cat; scrollTo(0, 0); },
+  obriSec(_, d) { sec = d.sec; scrollTo(0, 0); },
+  tancaSec() { sec = null; scrollTo(0, 0); },
   cats() { cat = null; scrollTo(0, 0); },
   veCasa() { ves('casa'); },
   tot() { E.items.forEach(i => { if (!i.cal) { i.cal = true; i.fet = false; i.q = i.dq; } }); },
@@ -177,7 +184,7 @@ document.addEventListener('click', e => {
   A[b.dataset.a](E.items.find(i => i.id === +b.dataset.id), b.dataset);
   desa(); pinta();
 });
-function ves(v) { if (v === 'prod' && vista === 'prod') cat = null; vista = v; edita = false; $('q').value = ''; scrollTo(0, 0); pinta(); }
+function ves(v) { if (v === 'prod' && vista === 'prod') cat = null; if (v === 'casa') sec = null; vista = v; edita = false; $('q').value = ''; scrollTo(0, 0); pinta(); }
 $('nav').onclick = e => { const b = e.target.closest('button'); if (b) ves(b.dataset.vista); };
 $('q').oninput = pinta;
 $('q').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
@@ -251,7 +258,7 @@ function fullComenta(i) {
   $('cOk').onclick = () => posa($('cText').value.trim());
   if (i.nota) $('cDel').onclick = () => posa('');
 }
-const obriEdita = () => { ves('casa'); edita = true; pinta(); };
+const obriEdita = () => { if (vista !== 'casa') ves('casa'); edita = true; pinta(); };
 $('edita').onclick = obriEdita;
 $('menu').onclick = () => {
   const f = obri(`<h3>Opcions</h3>

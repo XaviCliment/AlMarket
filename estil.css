@@ -105,3 +105,4 @@ dialog.dalt{margin:0 auto auto;border-radius:0 0 24px 24px;padding-top:calc(18px
 @media(prefers-color-scheme:dark){.error{color:#ffb4ab}}
 dialog .nom:disabled{color:var(--suau)}
 .mes.nota{width:46px}.mes.nota:last-child{margin-right:4px}
+.cats .si{background:var(--menta)}.cats .si small{color:var(--tinta);font-weight:700}
