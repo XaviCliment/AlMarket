@@ -55,7 +55,7 @@ Albergina|fruita|berenjena,alberginia,albergina
 Cogombre|fruita|pepino,cogombre
 Porro|fruita|puerro,porro
 Api|fruita|apio,api
-Alls|fruita|ajo,diente de ajo,gra d'all,dent d'all,all picat,alls
+All|fruita|ajo,diente de ajo,gra d'all,dent d'all,all picat,alls
 Remolatxa|fruita|remolacha,remolatxa
 Carxofes|fruita|alcachofa,carxofa
 Pésols|congelat|guisante,pesol
@@ -96,16 +96,17 @@ Fuet|xarcu|fuet
 Bacó|xarcu|bacon,beicon,baco
 Xoriço|xarcu|chorizo,xoriço
 Blanquet|xarcu|blanquet
-Pechuga|carn|pechuga,pechuga de pollo,pit de pollastre,pollo,pollastre,filete de pollo,chicken
+Pollastre|carn|pechuga,pechuga de pollo,pit de pollastre,pollo,pollastre,filete de pollo,chicken
 Cuixa i bescuixa|carn|muslo de pollo,contramuslo,muslo,cuixa,bescuixa,cuixa i bescuixa
-Pavo (carn)|carn|pavo,pechuga de pavo,titot,filete de pavo
+Pavo|carn|pavo,pechuga de pavo,titot,filete de pavo
 Pollastre picat|carn|pollo picado,pollastre picat,carne picada de pollo
 Ternera picada|carn|ternera picada,carne picada,carn picada,carne picada de ternera
 Ternera|carn|ternera,vedella,filete de ternera,solomillo de ternera,entrecot,bistec
 Porc|carn|cerdo,porc,lomo de cerdo,solomillo de cerdo,llom de porc,lomo,llom,cinta de lomo,solomillo
 Conill|carn|conejo,conill
 Corder|carn|cordero,corder
-Hamburgues grosa|carn|hamburguesa,burger,hamburgues grosa
+Hamburgueses|carn|hamburguesa,burger
+Hamburguesa pollastre|carn|hamburguesa de pollo,hamburguesa de pollastre,burger de pollo
 Minihamburgueses|carn|minihamburguesa,mini hamburguesa
 Pilotetes|carn|albondiga,pilota,piloteta,mandonguilla
 Salmó|peix|salmon,salmo
@@ -123,28 +124,32 @@ Anxoves|conserves|anchoa,anxova
 Integral|forn|pan integral,pa integral,tostada integral,tostada de pan integral
 Pa|forn|pan,pa,tostada,torrada,llesca,rebanada de pan
 Espelta|forn|pan de espelta,pa d'espelta
+Pa sandvitx|forn|pan de molde,pan de sandwich,pa de motle,pa sandvitx
+Piadines|plats|piadina
 Rosquilletes|forn|rosquilleta
 Tortilles de blat|forn|tortilla de trigo,wrap,fajita,tortilla integral,tortilla de maiz
 Pa d'hamburguesa|forn|pan de hamburguesa,pa d'hamburguesa,pan brioche
 Pa ratllat|forn|pan rallado,pa ratllat,panko
-Tortetes|aperitiu|tortita de arroz,tortita de maiz,torteta d'arros,torteta,tortetes,tortita
-Avena|esmorzar|avena,copos de avena,civada,flocs d'avena,harina de avena,farina d'avena,oats
-Cornflakes|esmorzar|corn flakes,cornflakes,copos de maiz
+Tortes de dacsa|aperitiu|tortita de maiz,torta de dacsa,torteta de dacsa
+Tortes arròs|aperitiu|tortita de arroz,torta d'arros,torteta d'arros,torteta,tortetes,tortita
+Flocs avena 0%|esmorzar|avena,copos de avena,civada,flocs d'avena,harina de avena,farina d'avena,oats
+Flocs dacsa 0%|esmorzar|flocs de dacsa,corn flakes,cornflakes,copos de maiz
 Cereals|esmorzar|cereales,cereals,granola,muesli
 Café|esmorzar|cafe,cafe solo
 Infusió|esmorzar|infusion,infusio,te verde,te negro,te verd,manzanilla
 Cacau|esmorzar|cacao,cacau,cacao puro,cacao en polvo
 Mel|esmorzar|miel,mel
 Edulcorant|esmorzar|edulcorante,stevia,eritritol,edulcorant
-Mantequilla cacahuet|esmorzar|crema de cacahuete,mantequilla de cacahuete,mantequilla de cacahuet,crema de cacauet
+Manteca de cacahuet|esmorzar|manteca de cacahuet,crema de cacahuete,mantequilla de cacahuete,mantequilla de cacahuet,crema de cacauet
 Melmelada|esmorzar|mermelada,melmelada
 Proteïna en pols|higiene|proteina en polvo,whey,proteina whey,proteina en pols,batido de proteinas
-Xocolate negre|dolc|chocolate,chocolate negro,xocolate,xocolate negre
-Galletes avena i xoco|dolc|galletas de avena,galletes avena i xoco
+Xocolate pastilla|dolc|chocolate,chocolate negro,xocolate,xocolate negre
+Galetes avena|dolc|galeta avena,galleta avena,galletas de avena,galletes avena i xoco
 Arròs|rebost|arroz,arros,arroz integral,arroz basmati,arros integral,rice
 Quinoa|rebost|quinoa
-Cuscús|rebost|cuscus,couscous,cous cous
-Pasta integral|rebost|pasta,pasta integral,macarron,espagueti,spaghetti,espaguetis,tallarin
+Cous-cous|rebost|cuscus,couscous,cous cous
+Pasta integral|rebost|pasta integral,macarron integral,espagueti integral
+Pasta normal|rebost|pasta,pasta normal,macarron,espagueti,spaghetti,espaguetis,tallarin
 Pasta llentilles|rebost|pasta de lentejas,pasta de llentilles,pasta de legumbres
 Noodles|rebost|noodle,fideos de arroz,fideo
 Fideus|rebost|fideua,fideus
@@ -166,7 +171,8 @@ Hummus|plats|hummus,humus
 Guacamole|plats|guacamole
 Tofu|plats|tofu,seitan,tempeh
 Gaspatxo|plats|gazpacho,gaspatxo,salmorejo
-Massa pizza prima|plats|masa de pizza,massa pizza,massa pizza prima,base de pizza
+Massa pizza|plats|masa de pizza,massa pizza
+Base pizza|congelat|base de pizza,base pizza
 Massa hojaldre amb mantequilla|plats|hojaldre,masa de hojaldre,massa hojaldre,pasta de full
 Nous|aperitiu|nuez,nous,anou
 Ametles|aperitiu|almendra,ametla,ametlla
@@ -175,7 +181,8 @@ Anacards|aperitiu|anacardo,anacard
 Avellanes|aperitiu|avellana
 Cacauets|aperitiu|cacahuete,cacauet,cacahuet
 Fruits secs|aperitiu|frutos secos,fruits secs,fruta seca
-Olives negres|aperitiu|aceituna,oliva,aceituna negra,oliva negra,olives negres
+Olives|aperitiu|aceituna,oliva
+Olives negres|aperitiu|aceituna negra,oliva negra,olives negres
 Tramús|aperitiu|altramuz,tramus
 Coco ratllat|aperitiu|coco rallado,coco ratllat,coco
 Panses|aperitiu|pasas,uva pasa,pansa
@@ -193,7 +200,8 @@ Pesto|salses|pesto
 *Pebre|salses|pimienta,pebre,pimienta negra,pebre negre
 *Pimentó en pols|salses|pimenton,pimenton dulce,pebre roig
 *Orenga|salses|oregano,orenga
-*All pols|salses|ajo en polvo,all en pols,ajo granulado,all pols
+*All|salses|ajo en polvo,all en pols,ajo granulado,all pols
+*Romer|salses|romero,romer
 *Julivert|salses|perejil,julivert
 *Canella|salses|canela,canella
 *Cúrcuma|salses|curcuma
@@ -202,4 +210,4 @@ Pesto|salses|pesto
 *Vinagre|salses|vinagre,vinagre balsamico,vinagre de modena,vinagre de manzana
 *Sucre|esmorzar|azucar,sucre,panela
 *Aigua|beguda|agua,aigua
-*Espècies|salses|especias,especies,laurel,llorer,romero,tomillo,timo`;
+*Espècies|salses|especias,especies,laurel,llorer,tomillo,timo`;

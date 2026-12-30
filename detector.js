@@ -39,7 +39,7 @@
   for (const [w, a] of taula) if (!claus.has(clau(w))) claus.set(clau(w), a);
   for (const [w, a] of extra) if (w.length && !claus.has(clau(w)) && !veu.has(clau(w))) veu.set(clau(w), a);
 
-  veu.set('all', { nom: 'Alls', cat: 'fruita' });
+  veu.set('all', { nom: 'All', cat: 'fruita' });
 
   function trosseja(text) {
     const t = net(text.replace(/https?:\/\/\S+/g, '\n').replace(/[@#][\p{L}\p{N}_.]+/gu, '\n').replace(/ç/gi, 'c')).replace(/(\d)\s*[\/⁄]\s*(\d)(?!\d)/g, (_, a, b) => +b ? String(a / b) : a);
@@ -59,7 +59,12 @@
 
   /* mode 'veu': llista dictada, també es guarda el que no es reconeix. mode 'doc': només aliments coneguts. */
   window.detecta = (text, mode = 'doc', propis = []) => {
-    const T = trosseja(text), res = new Map(), meus = new Map(propis.map(i => [clau(mots(i.nom)), i]));
+    const T = trosseja(text), res = new Map(), meus = new Map();
+    for (const i of propis) {
+      const k = clau(mots(i.nom)), d = claus.get(k);
+      // «Tomate» (pa de tomaca) no és la tomaca d'una recepta: si la llista ja té l'aliment de veritat, guanya eixe.
+      if (!(d && d.cat !== i.cat && propis.some(p => p.nom === d.nom))) meus.set(k, i);
+    }
     const busca = k => (meus.has(k) ? { ...meus.get(k), basic: claus.get(k)?.basic } : claus.get(k)) || (mode === 'veu' ? veu.get(k) : null);
     const troballes = [];
     for (let i = 0; i < T.length; i++) {

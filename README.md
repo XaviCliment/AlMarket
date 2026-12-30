@@ -2,7 +2,7 @@
 
 Llista de la compra per a Mercadona. App web instal·lable (PWA): sense dependències ni compilació.
 
-- `llista.js`: la llista per defecte (la nota «Compra») i com es diu cada cosa en castellà.
+- `llista.js`: seccions i aliments per defecte (la nota «Compra») i com es diu cada cosa en castellà. Inclou la llista anterior, per a passar les dades dels mòbils que encara la tenen.
 - `cataleg.js`: productes per categories. **Generat**, no l'edites a mà.
 - `aliments.js`: diccionari per a reconéixer aliments en dietes, receptes i dictats. Si no en reconeix un, afig-lo ací.
 - `detector.js`: trau aliments i quantitats d'un text. `importa.js`: micròfon, text, PDF i imatges.

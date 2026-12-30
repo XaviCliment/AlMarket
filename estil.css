@@ -89,3 +89,18 @@ pre{white-space:pre-wrap;font:14px/1.4 system-ui;overflow-wrap:anywhere}
 .gran:disabled{opacity:.5}
 /* Dalt, perquè el teclat no tape el botó. */
 dialog.dalt{margin:0 auto auto;border-radius:0 0 24px 24px;padding-top:calc(18px + env(safe-area-inset-top))}
+
+.barra h1{flex:1}.barra{gap:8px}
+.pill{flex:none;min-height:44px;padding:0 14px;font-size:15px;font-weight:700;color:var(--verd)}
+@media(prefers-color-scheme:dark){main .pill{color:#7fd3b4}}
+.barra .pill{color:#fff;background:#ffffff24;border-radius:22px}
+.sec{align-items:center;padding-block:4px;padding-right:14px}
+.sec>span{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.2}.sec>span small{display:block}
+.sec .pill{background:var(--menta);border-radius:22px;margin-left:8px}
+.buida{background:var(--carta);border-radius:18px;padding:16px;margin:0 0 14px;color:var(--suau);font-size:15px}
+.nota svg{width:25px;height:25px;fill:none;stroke:var(--suau);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nota.te svg{fill:var(--menta);stroke:var(--verd)}
+@media(prefers-color-scheme:dark){.nota.te svg{stroke:#7fd3b4}}
+.error{color:#b3261e;margin:10px 0 0;font-size:15px}.error:empty,.ajuda:empty{display:none}
+@media(prefers-color-scheme:dark){.error{color:#ffb4ab}}
+dialog .nom:disabled{color:var(--suau)}

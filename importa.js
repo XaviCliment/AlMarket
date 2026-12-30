@@ -91,7 +91,7 @@ function revisa(text, mode, avis = '') {
     $('iTorna').onclick = () => mode === 'veu' ? fullVeu() : fullAdjunta();
     return;
   }
-  const fila = (a, k) => { const i = troba(a.nom), det = [a.q > 1 ? '× ' + a.q : '', a.nota, i?.cal ? 'ja està a la compra' : ''].filter(Boolean).join(' · '); return `<li><label class="fila"><input type="checkbox" data-k="${k}" ${a.basic ? '' : 'checked'}><span>${esc(a.nom)}${det ? `<small>${esc(det)}</small>` : ''}</span></label></li>`; };
+  const fila = (a, k) => { const i = troba(a.nom, a.cat), det = [a.q > 1 ? '× ' + a.q : '', a.nota, i?.cal ? 'ja està a la compra' : ''].filter(Boolean).join(' · '); return `<li><label class="fila"><input type="checkbox" data-k="${k}" ${a.basic ? '' : 'checked'}><span>${esc(a.nom)}${det ? `<small>${esc(det)}</small>` : ''}</span></label></li>`; };
   const bloc = (t, b) => { const x = r.map((a, k) => a.basic === b ? fila(a, k) : '').join(''); return x && `${t ? `<h4>${t}</h4>` : ''}<ul>${x}</ul>`; };
   const f = obri(`<h3>Revisa abans d’afegir</h3>${avis ? `<p>${esc(avis)}</p>` : ''}<div class="llarg">${bloc('', false)}${bloc('Segurament ja en tens', true)}<details><summary>Text llegit</summary><pre>${esc(text.trim().slice(0, 20000))}</pre></details></div><button class="gran" id="iOk"></button><button class="gran clar" id="iNo">Cancel·la</button>`);
   const caixes = [...f.querySelectorAll('[data-k]')], compta = () => { const n = caixes.filter(c => c.checked).length; $('iOk').textContent = n ? `Afig ${n} a la compra` : 'No n’has triat cap'; $('iOk').disabled = !n; };
